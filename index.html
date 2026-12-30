@@ -26,7 +26,7 @@
         header {
             text-align: center;
             padding: 3.5rem 1rem 2rem;
-            max-width: 680px;
+            max-width: 720px;
             margin: 0 auto;
         }
 
@@ -57,15 +57,44 @@
             font-size: 0.85rem;
             opacity: 0.65;
             letter-spacing: 1.5px;
-            margin-bottom: 2.5rem;
+            margin-bottom: 1.5rem;
             text-transform: uppercase;
+        }
+
+        .top-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .top-link,
+        .cart-toggle-btn {
+            background: none;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 0.55rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .top-link:hover,
+        .cart-toggle-btn:hover {
+            background-color: var(--text-color);
+            color: #FFFFFF;
         }
 
         .filters {
             display: flex;
             justify-content: center;
             gap: 1.5rem;
-            margin-bottom: 3rem;
+            margin-bottom: 2.5rem;
             flex-wrap: wrap;
         }
 
@@ -153,22 +182,155 @@
             margin: 0 0 1rem;
         }
 
+        .action-btn,
         .whatsapp-link {
             margin-top: auto;
             display: inline-block;
             font-size: 0.78rem;
             color: var(--text-color);
             text-decoration: none;
+            background: transparent;
             border: 1px solid var(--text-color);
             padding: 0.55rem 1rem;
             text-transform: uppercase;
             letter-spacing: 1px;
+            cursor: pointer;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
+        .action-btn:hover,
         .whatsapp-link:hover {
             background-color: var(--text-color);
             color: #FFFFFF;
+        }
+
+        .section-box {
+            max-width: 1320px;
+            width: 100%;
+            margin: 4rem auto 0;
+            padding: 2.5rem 1.5rem;
+            box-sizing: border-box;
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0 0 2rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .step-card {
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            padding: 1.25rem;
+        }
+
+        .step-num {
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0.65;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0 0 0.4rem;
+        }
+
+        .step-desc {
+            font-size: 0.88rem;
+            line-height: 1.45;
+            opacity: 0.85;
+            margin: 0;
+        }
+
+        .cart-empty {
+            text-align: center;
+            opacity: 0.75;
+            margin: 0;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            flex-wrap: wrap;
+        }
+
+        .cart-item-title {
+            font-weight: 500;
+        }
+
+        .cart-item-meta {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .cart-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn,
+        .remove-btn {
+            background: #FFFFFF;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            padding: 0.25rem 0.6rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .cart-summary {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cart-total {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .quote-note {
+            width: 100%;
+            margin-top: 0.75rem;
+            font-size: 0.82rem;
+            opacity: 0.75;
         }
 
         footer {
@@ -198,6 +360,11 @@
     <h1>Ágape Creativo</h1>
     <div class="tagline">Convertimos tus ideas en detalles únicos</div>
 
+    <div class="top-links">
+        <a href="#como-pedir" class="top-link">Cómo hacer tu pedido (4 pasos)</a>
+        <a href="#carrito" class="cart-toggle-btn" id="cart-counter-link">Carrito (0)</a>
+    </div>
+
     <nav class="filters" aria-label="Categorías de productos">
         <button type="button" class="filter-btn active" data-filter="all">Todo</button>
         <button type="button" class="filter-btn" data-filter="franela">Franelas</button>
@@ -208,7 +375,7 @@
 </header>
 
 <main class="catalog">
-    <!-- FRANELAS -->
+    <!-- FRANELAS (Añadir al carrito) -->
     <div class="product-card" data-category="franela">
         <div class="image-wrapper">
             <img src="Camiseta Equilibrio_ mente y corazón.png" alt="Camiseta Equilibrio">
@@ -216,7 +383,7 @@
         <div class="product-info">
             <h2 class="product-name">Camiseta Equilibrio</h2>
             <p class="product-price">$14</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Equilibrio" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <button type="button" class="action-btn add-to-cart" data-id="camiseta-equilibrio" data-name="Camiseta Equilibrio" data-price="14">Añadir al carrito</button>
         </div>
     </div>
 
@@ -227,7 +394,7 @@
         <div class="product-info">
             <h2 class="product-name">Camiseta El amor es la esencia</h2>
             <p class="product-price">$14</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20El%20amor%20es%20la%20esencia" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <button type="button" class="action-btn add-to-cart" data-id="camiseta-esencia" data-name="Camiseta El amor es la esencia" data-price="14">Añadir al carrito</button>
         </div>
     </div>
 
@@ -238,7 +405,7 @@
         <div class="product-info">
             <h2 class="product-name">Camiseta El amor de Dios</h2>
             <p class="product-price">$14</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20El%20amor%20de%20Dios" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <button type="button" class="action-btn add-to-cart" data-id="camiseta-amor-dios" data-name="Camiseta El amor de Dios" data-price="14">Añadir al carrito</button>
         </div>
     </div>
 
@@ -249,7 +416,7 @@
         <div class="product-info">
             <h2 class="product-name">Camiseta Full Corazón Cultivado</h2>
             <p class="product-price">$14</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Full%20Corazón%20Cultivado" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <button type="button" class="action-btn add-to-cart" data-id="camiseta-corazon-cultivado" data-name="Camiseta Full Corazón Cultivado" data-price="14">Añadir al carrito</button>
         </div>
     </div>
 
@@ -260,7 +427,7 @@
         <div class="product-info">
             <h2 class="product-name">Camiseta Gratitud</h2>
             <p class="product-price">$14</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Gratitud" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <button type="button" class="action-btn add-to-cart" data-id="camiseta-gratitud" data-name="Camiseta Gratitud" data-price="14">Añadir al carrito</button>
         </div>
     </div>
 
@@ -271,7 +438,7 @@
         <div class="product-info">
             <h2 class="product-name">Camiseta Isaías 43</h2>
             <p class="product-price">$14</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Isaías%2043" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <button type="button" class="action-btn add-to-cart" data-id="camiseta-isaias-43" data-name="Camiseta Isaías 43" data-price="14">Añadir al carrito</button>
         </div>
     </div>
 
@@ -282,7 +449,7 @@
         <div class="product-info">
             <h2 class="product-name">Camiseta Jesús Camino, Verdad y Vida</h2>
             <p class="product-price">$14</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Jesús%20Camino" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <button type="button" class="action-btn add-to-cart" data-id="camiseta-jesus-camino" data-name="Camiseta Jesús Camino, Verdad y Vida" data-price="14">Añadir al carrito</button>
         </div>
     </div>
 
@@ -293,7 +460,7 @@
         <div class="product-info">
             <h2 class="product-name">Camiseta Jesus Has My Back</h2>
             <p class="product-price">$14</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Jesus%20Has%20My%20Back" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <button type="button" class="action-btn add-to-cart" data-id="camiseta-jesus-back" data-name="Camiseta Jesus Has My Back" data-price="14">Añadir al carrito</button>
         </div>
     </div>
 
@@ -304,7 +471,7 @@
         <div class="product-info">
             <h2 class="product-name">Camiseta Juan 3:16</h2>
             <p class="product-price">$14</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Juan%203:16" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <button type="button" class="action-btn add-to-cart" data-id="camiseta-juan-316" data-name="Camiseta Juan 3:16" data-price="14">Añadir al carrito</button>
         </div>
     </div>
 
@@ -315,7 +482,7 @@
         <div class="product-info">
             <h2 class="product-name">Camiseta Rescate</h2>
             <p class="product-price">$14</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Rescate" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <button type="button" class="action-btn add-to-cart" data-id="camiseta-rescate" data-name="Camiseta Rescate" data-price="14">Añadir al carrito</button>
         </div>
     </div>
 
@@ -326,11 +493,11 @@
         <div class="product-info">
             <h2 class="product-name">Camiseta Tu Vida Vale</h2>
             <p class="product-price">$14</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Tu%20Vida%20Vale" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <button type="button" class="action-btn add-to-cart" data-id="camiseta-tu-vida-vale" data-name="Camiseta Tu Vida Vale" data-price="14">Añadir al carrito</button>
         </div>
     </div>
 
-    <!-- TAZAS -->
+    <!-- TAZAS (Consultar por WhatsApp) -->
     <div class="product-card" data-category="taza">
         <div class="image-wrapper">
             <img src="Taza sublimable.png" alt="Taza Personalizada">
@@ -338,11 +505,11 @@
         <div class="product-info">
             <h2 class="product-name">Taza Personalizada</h2>
             <p class="product-price">Consultar precio</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Taza%20Personalizada" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20precio%20y%20disponibilidad%20de%20la%20Taza%20Personalizada." class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
-    <!-- TERMOS -->
+    <!-- TERMOS (Consultar por WhatsApp) -->
     <div class="product-card" data-category="termo">
         <div class="image-wrapper">
             <img src="Termo sublimable.png" alt="Termo Personalizado">
@@ -350,11 +517,11 @@
         <div class="product-info">
             <h2 class="product-name">Termo Personalizado</h2>
             <p class="product-price">Consultar precio</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20el%20Termo%20Personalizado" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20precio%20y%20disponibilidad%20del%20Termo%20Personalizado." class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
-    <!-- TOTEBAGS -->
+    <!-- TOTEBAGS (Consultar por WhatsApp) -->
     <div class="product-card" data-category="totebag">
         <div class="image-wrapper">
             <img src="Totebags.png" alt="Totebag / Bolsa de Mano">
@@ -362,10 +529,45 @@
         <div class="product-info">
             <h2 class="product-name">Totebag / Bolsa de Mano</h2>
             <p class="product-price">Consultar precio</p>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Totebag" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20precio%20y%20disponibilidad%20de%20la%20Totebag%20/%20Bolsa%20de%20Mano." class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 </main>
+
+<!-- SEGMENTO: CARRITO Y COTIZACIÓN -->
+<section id="carrito" class="section-box" aria-label="Carrito de cotización">
+    <h2 class="section-heading">Carrito de Cotización</h2>
+    <div id="cart-content">
+        <p class="cart-empty">Tu carrito está vacío. Añade una franela para ver su cotización.</p>
+    </div>
+</section>
+
+<!-- SEGMENTO: CÓMO HACER EL PEDIDO EN 4 PASOS -->
+<section id="como-pedir" class="section-box" aria-label="Cómo hacer tu pedido">
+    <h2 class="section-heading">Cómo hacer tu pedido en 4 pasos</h2>
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-num">Paso 1</div>
+            <h3 class="step-title">Explora y filtra</h3>
+            <p class="step-desc">Usa las categorías superiores para ver todas las franelas, tazas, termos o totebags.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">Paso 2</div>
+            <h3 class="step-title">Añade o consulta</h3>
+            <p class="step-desc">Añade tus franelas al carrito para cotizarlas; para tazas, termos o totebags, pulsa Consultar por WhatsApp.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">Paso 3</div>
+            <h3 class="step-title">Revisa tu cotización</h3>
+            <p class="step-desc">Ajusta cantidades en el carrito y verifica el subtotal y total estimado de tu selección.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">Paso 4</div>
+            <h3 class="step-title">Confirma por WhatsApp</h3>
+            <p class="step-desc">Envía tu cotización al 0412 208 2171 para coordinar talla, pago y entrega.</p>
+        </div>
+    </div>
+</section>
 
 <footer>
     <p>Síguenos en Instagram: <a href="https://instagram.com/agapecreativo_" class="social-link" target="_blank" rel="noopener noreferrer">@agapecreativo_</a></p>
@@ -373,8 +575,13 @@
 </footer>
 
 <script>
+    const WHATSAPP_NUMBER = '584122082171';
     const buttons = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.product-card');
+    const cartContent = document.getElementById('cart-content');
+    const cartCounterLink = document.getElementById('cart-counter-link');
+
+    let cart = [];
 
     function filterSelection(category) {
         cards.forEach((card) => {
@@ -390,6 +597,101 @@
             filterSelection(btn.dataset.filter);
         });
     });
+
+    function addToCart(item) {
+        const existing = cart.find((entry) => entry.id === item.id);
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({ ...item, qty: 1 });
+        }
+        renderCart();
+    }
+
+    function changeQty(id, delta) {
+        const target = cart.find((entry) => entry.id === id);
+        if (!target) return;
+        target.qty += delta;
+        if (target.qty <= 0) {
+            cart = cart.filter((entry) => entry.id !== id);
+        }
+        renderCart();
+    }
+
+    function removeItem(id) {
+        cart = cart.filter((entry) => entry.id !== id);
+        renderCart();
+    }
+
+    function clearCart() {
+        cart = [];
+        renderCart();
+    }
+
+    function buildWhatsAppQuoteUrl() {
+        const lines = ['Hola, quiero cotizar el siguiente pedido de Ágape Creativo:'];
+        let total = 0;
+        cart.forEach((item) => {
+            const subtotal = item.price * item.qty;
+            total += subtotal;
+            lines.push(`- ${item.name} x${item.qty} ($${subtotal})`);
+        });
+        lines.push(`Total estimado: $${total}`);
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
+    function renderCart() {
+        const totalUnits = cart.reduce((sum, item) => sum + item.qty, 0);
+        cartCounterLink.textContent = `Carrito (${totalUnits})`;
+
+        if (cart.length === 0) {
+            cartContent.innerHTML = '<p class="cart-empty">Tu carrito está vacío. Añade una franela para ver su cotización.</p>';
+            return;
+        }
+
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const rowsHtml = cart.map((item) => {
+            const subtotal = item.price * item.qty;
+            return `
+                <div class="cart-row">
+                    <div>
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-meta">$${item.price} c/u · Subtotal: $${subtotal}</div>
+                    </div>
+                    <div class="cart-controls">
+                        <button type="button" class="qty-btn" onclick="changeQty('${item.id}', -1)" aria-label="Restar unidad">-</button>
+                        <span>${item.qty}</span>
+                        <button type="button" class="qty-btn" onclick="changeQty('${item.id}', 1)" aria-label="Sumar unidad">+</button>
+                        <button type="button" class="remove-btn" onclick="removeItem('${item.id}')">Quitar</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        cartContent.innerHTML = `
+            <div class="cart-items">${rowsHtml}</div>
+            <div class="cart-summary">
+                <div class="cart-total">Total cotizado: $${total}</div>
+                <div class="cart-actions">
+                    <button type="button" class="remove-btn" onclick="clearCart()">Vaciar carrito</button>
+                    <a class="whatsapp-link" href="${buildWhatsAppQuoteUrl()}" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
+                </div>
+                <p class="quote-note">La cotización corresponde a las franelas seleccionadas; tallas y envío se confirman por WhatsApp.</p>
+            </div>
+        `;
+    }
+
+    document.querySelectorAll('.add-to-cart').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            addToCart({
+                id: btn.dataset.id,
+                name: btn.dataset.name,
+                price: Number(btn.dataset.price) || 0,
+            });
+        });
+    });
+
+    renderCart();
 </script>
 
 </body>
