@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,7 +13,7 @@
         }
 
         body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
@@ -26,16 +25,18 @@
 
         header {
             text-align: center;
-            padding: 3rem 1rem 1.5rem;
+            padding: 3.5rem 1rem 2rem;
+            max-width: 680px;
+            margin: 0 auto;
         }
 
         .logo-container {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 1rem;
+            width: 125px;
+            height: 125px;
+            margin: 0 auto 1.25rem;
             border-radius: 50%;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         }
 
         .logo-container img {
@@ -45,24 +46,25 @@
         }
 
         h1 {
-            font-size: 2rem;
-            font-weight: 300;
-            letter-spacing: 2px;
-            margin: 0 0 0.5rem;
+            font-size: 1.9rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            margin: 0 0 0.4rem;
             text-transform: uppercase;
         }
 
         .tagline {
-            font-size: 0.9rem;
-            opacity: 0.6;
-            letter-spacing: 1px;
-            margin-bottom: 2rem;
+            font-size: 0.85rem;
+            opacity: 0.65;
+            letter-spacing: 1.5px;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
         }
 
         .filters {
             display: flex;
             justify-content: center;
-            gap: 1rem;
+            gap: 1.5rem;
             margin-bottom: 3rem;
             flex-wrap: wrap;
         }
@@ -70,47 +72,52 @@
         .filter-btn {
             background: none;
             border: none;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--text-color);
             cursor: pointer;
-            padding: 0.5rem 1rem;
-            border-bottom: 2px solid transparent;
-            transition: border-color 0.3s ease;
+            padding: 0.5rem 0.25rem;
+            border-bottom: 1.5px solid transparent;
+            transition: border-color 0.2s ease, opacity 0.2s ease;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            opacity: 0.7;
         }
 
-        .filter-btn.active, .filter-btn:hover {
-            border-color: var(--text-color);
+        .filter-btn.active,
+        .filter-btn:hover {
+            border-bottom-color: var(--text-color);
+            opacity: 1;
             font-weight: 600;
         }
 
         .catalog {
-            max-width: 1200px;
+            max-width: 1320px;
+            width: 100%;
             margin: 0 auto;
-            padding: 0 1rem;
+            padding: 0 1.5rem;
+            box-sizing: border-box;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2.5rem 1.75rem;
             flex-grow: 1;
         }
 
         .product-card {
-            background: white;
+            background: #FFFFFF;
             border: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .product-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
         }
 
         .image-wrapper {
             width: 100%;
-            padding-top: 120%;
+            padding-top: 125%;
             position: relative;
             overflow: hidden;
             background-color: #F4F4F0;
@@ -118,48 +125,55 @@
 
         .image-wrapper img {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
         .product-info {
-            padding: 1.5rem;
+            padding: 1.25rem;
             display: flex;
             flex-direction: column;
+            align-items: center;
+            text-align: center;
             flex-grow: 1;
         }
 
         .product-name {
-            font-size: 1rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin: 0 0 0.4rem;
+            line-height: 1.35;
+        }
+
+        .product-price {
+            font-size: 0.9rem;
+            opacity: 0.8;
             margin: 0 0 1rem;
-            font-weight: 400;
         }
 
         .whatsapp-link {
             margin-top: auto;
             display: inline-block;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-color);
             text-decoration: none;
             border: 1px solid var(--text-color);
-            padding: 0.6rem 1rem;
-            text-align: center;
+            padding: 0.55rem 1rem;
             text-transform: uppercase;
             letter-spacing: 1px;
-            transition: background-color 0.3s, color 0.3s;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         .whatsapp-link:hover {
             background-color: var(--text-color);
-            color: white;
+            color: #FFFFFF;
         }
 
         footer {
             text-align: center;
-            padding: 4rem 1rem 2rem;
+            padding: 4rem 1rem 2.5rem;
             margin-top: 4rem;
             border-top: 1px solid var(--border-color);
             font-size: 0.85rem;
@@ -184,13 +198,13 @@
     <h1>Ágape Creativo</h1>
     <div class="tagline">Convertimos tus ideas en detalles únicos</div>
 
-    <div class="filters">
-        <button class="filter-btn active" onclick="filterSelection('all')">Todo</button>
-        <button class="filter-btn" onclick="filterSelection('franela')">Franelas</button>
-        <button class="filter-btn" onclick="filterSelection('taza')">Tazas</button>
-        <button class="filter-btn" onclick="filterSelection('termo')">Termos</button>
-        <button class="filter-btn" onclick="filterSelection('bolsa')">Bolsos</button>
-    </div>
+    <nav class="filters" aria-label="Categorías de productos">
+        <button type="button" class="filter-btn active" data-filter="all">Todo</button>
+        <button type="button" class="filter-btn" data-filter="franela">Franelas</button>
+        <button type="button" class="filter-btn" data-filter="taza">Tazas</button>
+        <button type="button" class="filter-btn" data-filter="termo">Termos</button>
+        <button type="button" class="filter-btn" data-filter="totebag">Totebags</button>
+    </nav>
 </header>
 
 <main class="catalog">
@@ -201,7 +215,8 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Camiseta Equilibrio</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Camiseta%20Equilibrio" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">$14</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Equilibrio" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
@@ -211,7 +226,8 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Camiseta El amor es la esencia</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Camiseta%20El%20amor%20es%20la%20esencia" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">$14</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20El%20amor%20es%20la%20esencia" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
@@ -221,17 +237,19 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Camiseta El amor de Dios</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Camiseta%20El%20amor%20de%20Dios" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">$14</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20El%20amor%20de%20Dios" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
     <div class="product-card" data-category="franela">
         <div class="image-wrapper">
-            <img src="Full corazon cultivado.png" alt="Camiseta Full Corazón Cultivado">
+            <img src="Full corazon  cultivado.png" alt="Camiseta Full Corazón Cultivado">
         </div>
         <div class="product-info">
             <h2 class="product-name">Camiseta Full Corazón Cultivado</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Camiseta%20Full%20Corazón%20Cultivado" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">$14</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Full%20Corazón%20Cultivado" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
@@ -241,7 +259,8 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Camiseta Gratitud</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Camiseta%20Gratitud" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">$14</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Gratitud" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
@@ -251,7 +270,8 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Camiseta Isaías 43</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Camiseta%20Isaías%2043" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">$14</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Isaías%2043" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
@@ -261,7 +281,8 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Camiseta Jesús Camino, Verdad y Vida</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Camiseta%20Jesús%20Camino" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">$14</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Jesús%20Camino" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
@@ -271,7 +292,8 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Camiseta Jesus Has My Back</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Camiseta%20Jesus%20Has%20My%20Back" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">$14</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Jesus%20Has%20My%20Back" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
@@ -281,7 +303,8 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Camiseta Juan 3:16</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Camiseta%20Juan%203:16" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">$14</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Juan%203:16" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
@@ -291,7 +314,8 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Camiseta Rescate</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Camiseta%20Rescate" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">$14</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Rescate" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
@@ -301,7 +325,8 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Camiseta Tu Vida Vale</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Camiseta%20Tu%20Vida%20Vale" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">$14</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Camiseta%20Tu%20Vida%20Vale" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
@@ -312,7 +337,8 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Taza Personalizada</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Taza%20Personalizada" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">Consultar precio</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Taza%20Personalizada" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
@@ -323,44 +349,48 @@
         </div>
         <div class="product-info">
             <h2 class="product-name">Termo Personalizado</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20el%20Termo%20Personalizado" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">Consultar precio</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20el%20Termo%20Personalizado" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 
-    <!-- BOLSOS / TOTEBAGS -->
-    <div class="product-card" data-category="bolsa">
+    <!-- TOTEBAGS -->
+    <div class="product-card" data-category="totebag">
         <div class="image-wrapper">
             <img src="Totebags.png" alt="Totebag / Bolsa de Mano">
         </div>
         <div class="product-info">
             <h2 class="product-name">Totebag / Bolsa de Mano</h2>
-            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20más%20información%20sobre%20la%20Totebag" class="whatsapp-link" target="_blank">Consultar por WhatsApp</a>
+            <p class="product-price">Consultar precio</p>
+            <a href="https://wa.me/584122082171?text=Hola,%20quiero%20consultar%20sobre%20la%20Totebag" class="whatsapp-link" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
         </div>
     </div>
 </main>
 
 <footer>
-    <p>Síguenos en Instagram: <a href="https://instagram.com/agapecreativo_" class="social-link" target="_blank">@agapecreativo_</a></p>
+    <p>Síguenos en Instagram: <a href="https://instagram.com/agapecreativo_" class="social-link" target="_blank" rel="noopener noreferrer">@agapecreativo_</a></p>
     <p>&copy; Ágape Creativo</p>
 </footer>
 
 <script>
-    function filterSelection(category) {
-        const buttons = document.querySelectorAll('.filter-btn');
-        buttons.forEach(btn => btn.classList.remove('active'));
-        event.currentTarget.classList.add('active');
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.product-card');
 
-        const cards = document.querySelectorAll('.product-card');
-        cards.forEach(card => {
-            if (category === 'all' || card.dataset.category === category) {
-                card.classList.remove('hidden');
-            } else {
-                card.classList.add('hidden');
-            }
+    function filterSelection(category) {
+        cards.forEach((card) => {
+            const match = category === 'all' || card.dataset.category === category;
+            card.classList.toggle('hidden', !match);
         });
     }
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            buttons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterSelection(btn.dataset.filter);
+        });
+    });
 </script>
 
 </body>
 </html>
-```
